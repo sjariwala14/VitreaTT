@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GE Powertech — Psychometric Hiring Assessment</title>
+<style>
+  :root{
+    --bg:#f6f8fb; --card:#fff; --ink:#0d1117; --muted:#5b6573; --line:#e2e8f0;
+    --accent:#1f4e8c; --accent2:#2f6fd0; --good:#16a34a; --warn:#d97706; --bad:#dc2626;
+    --radius:14px; --shadow:0 6px 24px rgba(15,23,42,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  .hidden{display:none !important}
+  .muted{color:var(--muted);font-size:.92rem}
+  h1{font-size:1.15rem;margin:0}
+  h2{font-size:1.25rem;margin:0 0 .4rem}
+  h3{font-size:1.05rem;margin:0 0 .6rem}
+  .topbar{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 1.4rem;background:#0b2545;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15);flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:.9rem}
+  .logo{width:42px;height:42px;border-radius:10px;background:#fff;color:#0b2545;display:grid;place-items:center;font-weight:800;font-size:1.1rem}
+  .sub{margin:.1rem 0 0;font-size:.78rem;opacity:.85}
+  main{max-width:1180px;margin:1.4rem auto;padding:0 1rem;display:flex;flex-direction:column;gap:1.1rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;box-shadow:var(--shadow)}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1rem 0}
+  @media(max-width:820px){.grid-2{grid-template-columns:1fr}}
+  .field label{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:.3rem}
+  select,input[type=text],textarea{width:100%;padding:.6rem .7rem;border:1px solid var(--line);border-radius:9px;font-size:.92rem;background:#fff;color:var(--ink)}
+  .actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
+  .btn{border:none;border-radius:10px;padding:.62rem 1.1rem;font-size:.9rem;font-weight:600;cursor:pointer;transition:transform .08s ease,box-shadow .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover{background:var(--accent2)}
+  .btn.outline{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+  .quiz-head{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;flex-wrap:wrap}
+  .progress-wrap{min-width:220px}
+  .progress{height:8px;background:#e8eef6;border-radius:99px;overflow:hidden}
+  .progress-bar{height:100%;width:0;background:var(--accent);transition:width .25s ease}
+  .progress-label{font-size:.78rem;color:var(--muted)}
+  .level-block{margin:1.2rem 0}
+  .level-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem}
+  .level-badge{background:#0b2545;color:#fff;font-size:.72rem;font-weight:700;padding:.2rem .55rem;border-radius:99px}
+  .level-title{font-weight:700;font-size:.98rem}
+  .level-desc{font-size:.8rem;color:var(--muted)}
+  .q{border:1px solid var(--line);border-radius:11px;padding:.8rem .9rem;margin-bottom:.7rem;background:#fbfdff}
+  .q-text{font-size:.92rem;font-weight:600;margin-bottom:.15rem}
+  .q-hint{font-size:.78rem;color:var(--muted);margin-bottom:.5rem}
+  .scale{display:flex;gap:.4rem;flex-wrap:wrap}
+  .scale label{flex:1;min-width:90px;text-align:center;border:1.5px solid var(--line);border-radius:9px;padding:.45rem .3rem;font-size:.76rem;cursor:pointer;background:#fff;transition:all .12s}
+  .scale input{display:none}
+  .scale label.sel{border-color:var(--accent);background:#eaf1fb;color:var(--accent);font-weight:700}
+  .kpi-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;box-shadow:var(--shadow)}
+  .kpi .k-label{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .kpi .k-value{font-size:1.6rem;font-weight:800;margin-top:.15rem}
+  .kpi .k-note{font-size:.76rem;color:var(--muted)}
+  .heatmap-wrap{overflow-x:auto;margin-top:.6rem}
+  .heatmap{display:grid;gap:4px;min-width:640px}
+  .hm-cell{display:grid;place-items:center;border-radius:7px;font-size:.78rem;font-weight:700;color:#1a1a1a;padding:.55rem .2rem;min-height:38px}
+  .hm-head{font-size:.72rem;font-weight:700;color:var(--muted);display:grid;place-items:center;padding:.2rem;text-align:center}
+  .hm-rowhead{font-size:.78rem;font-weight:700;display:flex;align-items:center;padding-right:.4rem}
+  .legend{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:.8rem;font-size:.76rem;color:var(--muted)}
+  .legend-item{display:flex;align-items:center;gap:.35rem}
+  .sw{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid rgba(0,0,0,.08)}
+  .trait-row{display:grid;grid-template-columns:130px 1fr 54px;align-items:center;gap:.6rem;margin-bottom:.55rem}
+  .trait-name{font-size:.85rem;font-weight:600}
+  .trait-track{height:14px;background:#eef2f7;border-radius:99px;overflow:hidden}
+  .trait-fill{height:100%;border-radius:99px;transition:width .4s ease}
+  .trait-score{font-size:.82rem;font-weight:800;text-align:right}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+  @media(max-width:900px){.two-col{grid-template-columns:1fr}}
+  #riskInfographic .risk-item{border:1px solid var(--line);border-radius:11px;padding:.7rem .8rem;margin-bottom:.6rem;background:#fff}
+  #riskInfographic .risk-item .r-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+  #riskInfographic .risk-item .r-title{font-weight:700;font-size:.9rem}
+  #riskInfographic .risk-item .r-note{font-size:.8rem;color:var(--muted);margin-top:.2rem}
+  .badge{font-size:.7rem;font-weight:800;padding:.18rem .5rem;border-radius:99px;color:#fff}
+  .badge.high{background:var(--bad)} .badge.med{background:var(--warn)} .badge.low{background:var(--good)}
+  .recommendation{border:2px solid var(--accent)}
+  .verdict{display:flex;align-items:center;gap:.8rem;margin-bottom:.6rem;flex-wrap:wrap}
+  .verdict-pill{font-size:.9rem;font-weight:800;padding:.35rem .8rem;border-radius:99px;color:#fff}
+  .verdict-pill.hire{background:var(--good)} .verdict-pill.conditional{background:var(--warn)} .verdict-pill.no{background:var(--bad)}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.84rem}
+  th,td{border-bottom:1px solid var(--line);padding:.5rem .55rem;text-align:left;vertical-align:top}
+  th{background:#f1f5f9;font-size:.75rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+  .foot{max-width:1180px;margin:1rem auto 2rem;padding:0 1rem;font-size:.76rem;color:var(--muted)}
+  .candidate-chip{display:inline-block;background:#eaf1fb;color:var(--accent);font-weight:700;border-radius:99px;padding:.2rem .7rem;font-size:.8rem;margin-bottom:.4rem}
+  @media print{ .topbar,.actions,.foot{display:none!important} body{background:#fff} .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid} }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">GE</div>
+    <div>
+      <h1>GE Powertech — Psychometric Hiring Assessment</h1>
+      <p class="sub">Deep-dive candidate evaluation · 5 traits · 6 drill levels · live heatmap &amp; recommendation</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="setup" class="card">
+    <h2>1 · Candidate &amp; Role Context</h2>
+    <p class="muted">Enter the candidate name, choose the role type and weighting profile. The scoring engine, heatmap and recommendation update live.</p>
+    <div class="grid-2">
+      <div class="field">
+        <label for="candidateName">Candidate Name</label>
+        <input type="text" id="candidateName" placeholder="Enter full name (e.g. XXXX YYYY ZZZZ)" />
+      </div>
+      <div class="field">
+        <label for="roleType">GE Powertech Role Type</label>
+        <select id="roleType">
+          <option value="relationship">Relationship / Account-Led (process-heavy)</option>
+          <option value="hunting">Cold-Hunting / Quota-Driven (territory-building)</option>
+          <option value="hybrid">Hybrid — Anchor + Hunter</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="weightProfile">Weighting Profile</label>
+        <select id="weightProfile">
+          <option value="balanced">Balanced (all traits equal)</option>
+          <option value="hunter">Hunter-Weighted (Resilience + Tenacity)</option>
+          <option value="farmer">Farmer-Weighted (Commitment + Attitude)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="roleDetail">Role / Location Detail (optional)</label>
+        <input type="text" id="roleDetail" placeholder="e.g. Territory Sales – Mumbai West" />
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="startBtn">Start Assessment →</button>
+      <button class="btn outline" id="resetBtn">Reset All</button>
+    </div>
+  </section>
+
+  <section id="quiz" class="card hidden">
+    <div class="quiz-head">
+      <div>
+        <h2 id="quizTitle">2 · Drill-Down Questionnaire</h2>
+        <p class="muted" id="quizSub">Answer each question on a 1–5 evidence scale. Level 1 = surface, Level 6 = deep behavioural probe.</p>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+        <span class="progress-label" id="progressLabel">0 / 0 answered</span>
+      </div>
+    </div>
+    <div id="questionsContainer"></div>
+    <div class="actions">
+      <button class="btn outline" id="backToSetup">← Back</button>
+      <button class="btn primary" id="scoreBtn">Score &amp; Analyse →</button>
+    </div>
+  </section>
+
+  <section id="results" class="hidden">
+    <div class="card">
+      <div class="candidate-chip" id="candidateChip"></div>
+      <h2>3 · Results Dashboard</h2>
+      <p class="muted" id="resultSummary"></p>
+    </div>
+    <div class="kpi-strip" id="kpiStrip"></div>
+
+    <div class="card">
+      <h3>Trait Heatmap — Evidence Strength by Drill Level</h3>
+      <p class="muted">Each cell is the scored evidence (1–5) for a trait at a specific drill level. Darker = stronger evidence. Red flags appear where a trait scores 1–2 at a deep level.</p>
+      <div class="heatmap-wrap"><div class="heatmap" id="heatmap"></div></div>
+      <div class="legend">
+        <span class="legend-item"><i class="sw" style="background:#fee2e2"></i>1 — Weak</span>
+        <span class="legend-item"><i class="sw" style="background:#fef3c7"></i>2 — Thin</span>
+        <span class="legend-item"><i class="sw" style="background:#fde68a"></i>3 — Moderate</span>
+        <span class="legend-item"><i class="sw" style="background:#bbf7d0"></i>4 — Strong</span>
+        <span class="legend-item"><i class="sw" style="background:#4ade80"></i>5 — Proven</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Trait Scorecard</h3>
+      <div id="traitBars"></div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Radar Profile</h3>
+        <canvas id="radarCanvas" width="420" height="360"></canvas>
+      </div>
+      <div class="card">
+        <h3>Risk &amp; Fit Infographic</h3>
+        <div id="riskInfographic"></div>
+      </div>
+    </div>
+
+    <div class="card recommendation" id="recommendationCard">
+      <h3>4 · Final Recommendation</h3>
+      <div id="recommendationBody"></div>
+    </div>
+
+    <div class="card">
+      <h3>5 · Question-Level Audit Trail</h3>
+      <p class="muted">Every answer, its trait, drill level and score — for the hiring panel's review.</p>
+      <div class="table-wrap"><table id="auditTable"></table></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn outline" id="backToQuiz">← Edit Answers</button>
+      <button class="btn primary" id="printBtn">Print / Save as PDF</button>
+      <button class="btn outline" id="resetBtn2">New Assessment</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><span>GE Powertech · Confidential Hiring Assessment · Prepared for Shailendra · 4 December 2026</span></footer>
+
+<script>
+/* ================= DATA ================= */
+const TRAITS = [
+  { key:"resilience", name:"Resilience", short:"RES", color:"#2f6fd0" },
+  { key:"tenacity",   name:"Tenacity",   short:"TEN", color:"#7c3aed" },
+  { key:"commitment", name:"Long-Term Commitment", short:"COM", color:"#0891b2" },
+  { key:"attitude",   name:"Attitude & Coachability", short:"ATT", color:"#16a34a" },
+  { key:"humility",   name:"Humility & Ego Control", short:"HUM", color:"#d97706" }
+];
+const LEVELS = [
+  { id:1, name:"Surface / CV Facts", desc:"Baseline factual verification — tenure, role history, stated outcomes." },
+  { id:2, name:"First-Order Behaviour", desc:"What the candidate actually did day to day." },
+  { id:3, name:"Situation–Action–Result", desc:"STAR probes on target misses, rejections, lost deals and follow-up." },
+  { id:4, name:"Deep Behavioural Probe", desc:"Tests consistency under pressure — worst days, tough feedback, ego." },
+  { id:5, name:"Stress & Adversity Simulation", desc:"Hypothetical and past high-pressure scenarios that reveal bounce-back." },
+  { id:6, name:"Integrity / Identity Probe", desc:"Deepest level — values, self-awareness, commitment and motivation." }
+];
+const SCALE = [
+  { v:1, label:"1 · No evidence" },
+  { v:2, label:"2 · Thin" },
+  { v:3, label:"3 · Moderate" },
+  { v:4, label:"4 · Strong" },
+  { v:5, label:"5 · Proven" }
+];
+const QUESTIONS = [
+  // L1
+  { id:"r1a", trait:"resilience", level:1, text:"How many months did you stay in your most recent role, and what kept you there?", hint:"Stability and honest reasons; short tenure needs a reason." },
+  { id:"r1b", trait:"resilience", level:1, text:"Have you ever missed a sales target? What was the number?", hint:"A 'never missed' claim at surface level is a credibility flag." },
+  { id:"t1a", trait:"tenacity", level:1, text:"How many follow-ups does your typical sales process involve before a close?", hint:"A number and a system, not a slogan." },
+  { id:"t1b", trait:"tenacity", level:1, text:"What is the longest sales cycle you have personally closed?", hint:"Specific duration + named account = credible." },
+  { id:"c1a", trait:"commitment", level:1, text:"List every job you have held and the exact reason you left each one.", hint:"Make-or-break for job-hoppers. Ownership vs blame." },
+  { id:"c1b", trait:"commitment", level:1, text:"What is the longest you have stayed with one employer, and why?", hint:"Tenure pattern is the strongest retention predictor." },
+  { id:"a1a", trait:"attitude", level:1, text:"What is one thing you improved in your last role that was not part of your JD?", hint:"Ownership signal; generic answers score low." },
+  { id:"a1b", trait:"attitude", level:1, text:"What did your last manager say was your biggest strength and weakness?", hint:"Self-awareness and coachability." },
+  { id:"h1a", trait:"humility", level:1, text:"Who was the best salesperson on your last team, and what did you learn from them?", hint:"Ability to credit others without envy." },
+  { id:"h1b", trait:"humility", level:1, text:"Tell me about a deal you lost. What did you personally get wrong?", hint:"Blame-shifting scores low; ownership scores high." },
+  // L2
+  { id:"r2a", trait:"resilience", level:2, text:"Walk me through your routine the day after a really bad field day.", hint:"Routine, not motivation. Concrete actions score higher." },
+  { id:"r2b", trait:"resilience", level:2, text:"Describe the toughest rejection you have faced. How did you respond in the next 24 hours?", hint:"Bounce-back specificity." },
+  { id:"t2a", trait:"tenacity", level:2, text:"Describe a lead you refused to drop. Why, and what happened?", hint:"Persistence with a purpose, not stubbornness." },
+  { id:"t2b", trait:"tenacity", level:2, text:"How do you track and follow up on pending leads? Walk me through your actual system.", hint:"A system beats 'I remember'." },
+  { id:"c2a", trait:"commitment", level:2, text:"What would make you leave within 12 months? What would make you stay 5 years?", hint:"Values alignment and realistic expectations." },
+  { id:"c2b", trait:"commitment", level:2, text:"When you joined your last role, what was your 90-day plan — did you follow it?", hint:"Intentionality and follow-through." },
+  { id:"a2a", trait:"attitude", level:2, text:"Tell me about a time you took ownership of a problem that was not your fault.", hint:"Ownership beyond the JD." },
+  { id:"a2b", trait:"attitude", level:2, text:"When did a manager last give you tough feedback? What did you change?", hint:"Coachability with a changed behaviour." },
+  { id:"h2a", trait:"humility", level:2, text:"Tell me about a time you were wrong in front of a customer. What did you say?", hint:"Ego control in real time." },
+  { id:"h2b", trait:"humility", level:2, text:"How do you respond when a junior colleague corrects you publicly?", hint:"Ego under small social pressure." },
+  // L3
+  { id:"r3a", trait:"resilience", level:3, text:"Tell me about a quarter where you missed target twice in a row. What was your plan the third month, and the result?", hint:"Specific corrective action and a recovery number." },
+  { id:"r3b", trait:"resilience", level:3, text:"Tell me about a customer who said no three times. What changed on the fourth attempt?", hint:"Incremental adaptation after rejection." },
+  { id:"t3a", trait:"tenacity", level:3, text:"Give me an example of a payment or document you had to chase for weeks. How did you get it?", hint:"Follow-through under low authority." },
+  { id:"t3b", trait:"tenacity", level:3, text:"Tell me about a time you pursued a lead after repeated internal 'no's.", hint:"Persistence across internal resistance." },
+  { id:"c3a", trait:"commitment", level:3, text:"Tell me about a time you wanted to quit but stayed. Why, and what did you learn?", hint:"Commitment under friction." },
+  { id:"c3b", trait:"commitment", level:3, text:"If we hire you and six months in you get a 20% higher offer, what would you actually do?", hint:"Integrity and realistic commitment." },
+  { id:"a3a", trait:"attitude", level:3, text:"Describe a situation where your team was failing and you stepped up without being asked.", hint:"Initiative evidence." },
+  { id:"a3b", trait:"attitude", level:3, text:"Tell me about a time you disagreed with a process but executed it anyway.", hint:"Professional maturity vs. rebellion." },
+  { id:"h3a", trait:"humility", level:3, text:"Tell me about a time a colleague outperformed you. What did you do with that feeling?", hint:"Envy vs. learning orientation." },
+  { id:"h3b", trait:"humility", level:3, text:"Describe a time you had to admit to a customer you did not know the answer.", hint:"Honesty over bluffing." },
+  // L4
+  { id:"r4a", trait:"resilience", level:4, text:"Describe your worst day at work in the last year. How did you handle it?", hint:"Emotional regulation and recovery." },
+  { id:"r4b", trait:"resilience", level:4, text:"When your personal life is stressful, how does it show up at work — and what do you do?", hint:"Self-awareness and compartmentalisation." },
+  { id:"t4a", trait:"tenacity", level:4, text:"Tell me about a time you kept working a deal after everyone told you to give up.", hint:"Judgement + persistence balance." },
+  { id:"t4b", trait:"tenacity", level:4, text:"What is the hardest you have ever worked for a single sale? Walk me through the timeline.", hint:"Effort depth and realism." },
+  { id:"c4a", trait:"commitment", level:4, text:"What is one thing that would make you resign on principle, even with no job lined up?", hint:"Values boundary and stability." },
+  { id:"c4b", trait:"commitment", level:4, text:"How do you decide whether a problem is worth staying to fix or worth leaving over?", hint:"Decision maturity." },
+  { id:"a4a", trait:"attitude", level:4, text:"Tell me about the toughest feedback you have ever received. What did you do with it in 30 days?", hint:"Behaviour change after feedback." },
+  { id:"a4b", trait:"attitude", level:4, text:"Describe a time you failed publicly. What did you say to the team afterwards?", hint:"Accountability and recovery." },
+  { id:"h4a", trait:"humility", level:4, text:"What would your harshest critic say about you — and would they be right?", hint:"Self-awareness without defensiveness." },
+  { id:"h4b", trait:"humility", level:4, text:"Tell me about a time you had to give credit to someone else for a win you helped create.", hint:"Ego control in recognition." },
+  // L5
+  { id:"r5a", trait:"resilience", level:5, text:"Scenario: new territory, zero pipeline, 30% higher target. What are your first 30 days?", hint:"Structured response to pressure." },
+  { id:"r5b", trait:"resilience", level:5, text:"Scenario: a key customer publicly blames you for a company mistake. What do you say in the room?", hint:"Grace and composure under fire." },
+  { id:"t5a", trait:"tenacity", level:5, text:"Scenario: a decision-maker avoids you for six weeks. What is your follow-up cadence and message?", hint:"Creative persistence without harassment." },
+  { id:"t5b", trait:"tenacity", level:5, text:"Scenario: you need one signature to close before month-end and the client is silent. Final 48 hours?", hint:"Urgency + professionalism." },
+  { id:"c5a", trait:"commitment", level:5, text:"Scenario: a better-paying offer arrives six months in, but your team is mid-project. What do you do?", hint:"Integrity and commitment under temptation." },
+  { id:"c5b", trait:"commitment", level:5, text:"Scenario: a promotion requires relocating away from family. How do you decide?", hint:"Long-term planning and trade-off maturity." },
+  { id:"a5a", trait:"attitude", level:5, text:"Scenario: you are assigned a task you believe is beneath your role. What do you do?", hint:"Attitude under status challenge." },
+  { id:"a5b", trait:"attitude", level:5, text:"Scenario: a peer takes credit for your work in front of leadership. What do you do?", hint:"Maturity and long-game thinking." },
+  { id:"h5a", trait:"humility", level:5, text:"Scenario: you are proven wrong in a meeting by a junior team member. How do you respond publicly?", hint:"Ego control under public challenge." },
+  { id:"h5b", trait:"humility", level:5, text:"Scenario: you win a large deal largely due to a colleague's prep. How do you present it?", hint:"Credit-sharing under success." },
+  // L6
+  { id:"r6a", trait:"resilience", level:6, text:"What is the hardest thing you have ever been through, and how did it change how you sell?", hint:"Depth of self-narrative and growth." },
+  { id:"r6b", trait:"resilience", level:6, text:"When everything goes wrong at once, what is the first thing you do — and the last?", hint:"Core coping sequence." },
+  { id:"t6a", trait:"tenacity", level:6, text:"What is a goal you pursued for over a year without giving up? What kept you going?", hint:"Long-horizon persistence." },
+  { id:"t6b", trait:"tenacity", level:6, text:"How do you decide a goal is no longer worth pursuing?", hint:"Judgement + tenacity balance." },
+  { id:"c6a", trait:"commitment", level:6, text:"What does loyalty mean to you, and where is its limit?", hint:"Values clarity." },
+  { id:"c6b", trait:"commitment", level:6, text:"Describe the career you are building toward in 5 years. Why this company?", hint:"Narrative coherence and intent." },
+  { id:"a6a", trait:"attitude", level:6, text:"What is one belief about work you have changed in the last three years? What changed it?", hint:"Growth mindset evidence." },
+  { id:"a6b", trait:"attitude", level:6, text:"What do you do when you are not motivated — how do you still deliver?", hint:"Discipline over mood." },
+  { id:"h6a", trait:"humility", level:6, text:"What is something important you still do not know about selling, and how are you fixing it?", hint:"Intellectual humility." },
+  { id:"h6b", trait:"humility", level:6, text:"What do you want to be remembered for by the people you worked with?", hint:"Identity and legacy." }
+];
+
+/* ================= STATE ================= */
+const state = {
+  candidateName: "",
+  roleType: "relationship",
+  weightProfile: "balanced",
+  roleDetail: "",
+  answers: {}
+};
+const $ = (s)=>document.querySelector(s);
+const avg = (a)=>a.reduce((x,y)=>x+y,0)/a.length;
+
+/* ================= QUIZ ================= */
+function renderQuiz(){
+  const container=$("#questionsContainer"); container.innerHTML="";
+  LEVELS.forEach(lvl=>{
+    const block=document.createElement("div"); block.className="level-block";
+    block.innerHTML=`
+      <div class="level-head">
+        <span class="level-badge">LEVEL ${lvl.id}</span>
+        <div><div class="level-title">${lvl.name}</div><div class="level-desc">${lvl.desc}</div></div>
+      </div>`;
+    QUESTIONS.filter(q=>q.level===lvl.id).forEach(q=>{
+      const qDiv=document.createElement("div"); qDiv.className="q";
+      qDiv.innerHTML=`
+        <div class="q-text">${q.text}</div>
+        <div class="q-hint">${q.hint}</div>
+        <div class="scale">
+          ${SCALE.map(s=>`<label data-v="${s.v}"><input type="radio" name="${q.id}" value="${s.v}" ${state.answers[q.id]===s.v?"checked":""}><span>${s.label}</span></label>`).join("")}
+        </div>`;
+      qDiv.querySelectorAll(".scale label").forEach(lab=>{
+        if(state.answers[q.id]===Number(lab.dataset.v)) lab.classList.add("sel");
+        lab.addEventListener("click",()=>{
+          qDiv.querySelectorAll(".scale label").forEach(x=>x.classList.remove("sel"));
+          lab.classList.add("sel");
+          state.answers[q.id]=Number(lab.dataset.v);
+          updateProgress();
+        });
+      });
+      block.appendChild(qDiv);
+    });
+    container.appendChild(block);
+  });
+  updateProgress();
+}
+function updateProgress(){
+  const total=QUESTIONS.length;
+  const answered=QUESTIONS.filter(q=>state.answers[q.id]).length;
+  $("#progressBar").style.width=`${(answered/total)*100}%`;
+  $("#progressLabel").textContent=`${answered} / ${total} answered`;
+}
+
+/* ================= SCORING ================= */
+function weightFor(trait){
+  const p=state.weightProfile;
+  if(p==="balanced") return 1;
+  if(p==="hunter") return {resilience:1.4,tenacity:1.4,commitment:0.8,attitude:1.0,humility:0.9}[trait];
+  if(p==="farmer") return {resilience:0.8,tenacity:0.9,commitment:1.4,attitude:1.4,humility:1.1}[trait];
+  return 1;
+}
+function computeScores(){
+  const matrix={};
+  TRAITS.forEach(t=>{
+    matrix[t.key]={};
+    LEVELS.forEach(l=>{
+      const vals=QUESTIONS.filter(q=>q.trait===t.key&&q.level===l.id).map(q=>state.answers[q.id]).filter(Boolean);
+      matrix[t.key][l.id]=vals.length?avg(vals):0;
+    });
+  });
+  const traitScores={};
+  TRAITS.forEach(t=>{
+    const ls=LEVELS.map(l=>matrix[t.key][l.id]).filter(v=>v>0);
+    traitScores[t.key]=ls.length?avg(ls):0;
+  });
+  let wSum=0,wTot=0;
+  TRAITS.forEach(t=>{ const w=weightFor(t.key); wSum+=traitScores[t.key]*w; wTot+=w; });
+  return { matrix, traitScores, overall: wTot? wSum/wTot : 0 };
+}
+
+/* ================= RENDERING ================= */
+function heatColor(v){
+  if(!v) return "#f8fafc";
+  if(v<1.5) return "#fee2e2";
+  if(v<2.5) return "#fef3c7";
+  if(v<3.5) return "#fde68a";
+  if(v<4.5) return "#bbf7d0";
+  return "#4ade80";
+}
+function renderHeatmap(matrix){
+  const hm=$("#heatmap"); hm.innerHTML="";
+  hm.style.gridTemplateColumns=`120px repeat(${TRAITS.length}, 1fr)`;
+  const hc=(t)=>{ const d=document.createElement("div"); d.className="hm-head"; d.textContent=t; return d; };
+  hm.appendChild(hc("Drill Level"));
+  TRAITS.forEach(t=>hm.appendChild(hc(t.name)));
+  LEVELS.forEach(l=>{
+    const rh=document.createElement("div"); rh.className="hm-rowhead"; rh.textContent=`L${l.id} · ${l.name.split("/")[0]}`; hm.appendChild(rh);
+    TRAITS.forEach(t=>{
+      const v=matrix[t.key][l.id];
+      const c=document.createElement("div"); c.className="hm-cell";
+      c.textContent=v?v.toFixed(1):"–"; c.style.background=heatColor(v);
+      c.title=`${t.name} · Level ${l.id}: ${v?v.toFixed(2):"not answered"}`;
+      hm.appendChild(c);
+    });
+  });
+}
+function renderTraitBars(ts){
+  const wrap=$("#traitBars"); wrap.innerHTML="";
+  TRAITS.forEach(t=>{
+    const v=ts[t.key]; const pct=(v/5)*100;
+    const row=document.createElement("div"); row.className="trait-row";
+    row.innerHTML=`<div class="trait-name">${t.name}</div>
+      <div class="trait-track"><div class="trait-fill" style="width:${pct}%;background:${t.color}"></div></div>
+      <div class="trait-score">${v?v.toFixed(1):"–"}</div>`;
+    wrap.appendChild(row);
+  });
+}
+function renderRadar(ts){
+  const canvas=$("#radarCanvas"); const ctx=canvas.getContext("2d");
+  const w=canvas.width,h=canvas.height; ctx.clearRect(0,0,w,h);
+  const cx=w/2, cy=h/2+6, R=Math.min(w,h)/2-46, n=TRAITS.length;
+  for(let ring=1;ring<=5;ring++){
+    const r=R*ring/5; ctx.beginPath();
+    for(let i=0;i<=n;i++){ const a=Math.PI*2*i/n-Math.PI/2; const x=cx+r*Math.cos(a), y=cy+r*Math.sin(a); i===0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+    ctx.strokeStyle="#e2e8f0"; ctx.stroke();
+  }
+  TRAITS.forEach((t,i)=>{
+    const a=Math.PI*2*i/n-Math.PI/2; const x=cx+R*Math.cos(a), y=cy+R*Math.sin(a);
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(x,y); ctx.strokeStyle="#e2e8f0"; ctx.stroke();
+    ctx.fillStyle="#334155"; ctx.font="11px system-ui"; ctx.textAlign="center";
+    ctx.fillText(t.short, cx+(R+18)*Math.cos(a), cy+(R+18)*Math.sin(a)+3);
+  });
+  ctx.beginPath();
+  TRAITS.forEach((t,i)=>{
+    const a=Math.PI*2*i/n-Math.PI/2; const r=R*(ts[t.key]||0)/5;
+    const x=cx+r*Math.cos(a), y=cy+r*Math.sin(a); i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  });
+  ctx.closePath(); ctx.fillStyle="rgba(47,111,208,.18)"; ctx.strokeStyle="#1f4e8c"; ctx.lineWidth=2; ctx.fill(); ctx.stroke();
+  TRAITS.forEach((t,i)=>{
+    const a=Math.PI*2*i/n-Math.PI/2; const r=R*(ts[t.key]||0)/5;
+    const x=cx+r*Math.cos(a), y=cy+r*Math.sin(a);
+    ctx.beginPath(); ctx.arc(x,y,4,0,Math.PI*2); ctx.fillStyle=t.color; ctx.fill();
+  });
+}
+function decideVerdict(ts,overall){
+  const min=Math.min(...Object.values(ts));
+  if(min<2.0) return {key:"no",label:"Do not hire"};
+  if(min<3.0) return {key:"conditional",label:"Conditional — probe further"};
+  if(overall>=3.8) return {key:"hire",label:"Strong hire"};
+  return {key:"conditional",label:"Hire if role fit is right"};
+}
+function renderKPIs(ts,overall){
+  const best=TRAITS.reduce((a,b)=>ts[a.key]>=ts[b.key]?a:b);
+  const worst=TRAITS.reduce((a,b)=>ts[a.key]<=ts[b.key]?a:b);
+  const answered=QUESTIONS.filter(q=>state.answers[q.id]).length;
+  const verdict=decideVerdict(ts,overall);
+  $("#kpiStrip").innerHTML=`
+    <div class="kpi"><div class="k-label">Overall Weighted Score</div><div class="k-value">${overall.toFixed(1)} / 5</div><div class="k-note">${verdict.label}</div></div>
+    <div class="kpi"><div class="k-label">Strongest Trait</div><div class="k-value">${best.short}</div><div class="k-note">${best.name}: ${ts[best.key].toFixed(1)}</div></div>
+    <div class="kpi"><div class="k-label">Weakest Trait</div><div class="k-value">${worst.short}</div><div class="k-note">${worst.name}: ${ts[worst.key].toFixed(1)}</div></div>
+    <div class="kpi"><div class="k-label">Questions Completed</div><div class="k-value">${answered}/${QUESTIONS.length}</div><div class="k-note">${Math.round(answered/QUESTIONS.length*100)}% completion</div></div>`;
+}
+function renderRisk(ts){
+  const wrap=$("#riskInfographic"); wrap.innerHTML="";
+  TRAITS.forEach(t=>{
+    const v=ts[t.key]; let level="low", note="Adequate evidence.";
+    if(v<2.5){level="high";note="Weak evidence — reject-risk.";}
+    else if(v<3.5){level="med";note="Thin evidence — probe further.";}
+    const div=document.createElement("div"); div.className="risk-item";
+    div.innerHTML=`<div class="r-top"><span class="r-title">${t.name}</span><span class="badge ${level}">${level.toUpperCase()}</span></div>
+      <div class="r-note">Score ${v?v.toFixed(1):"–"} / 5 · ${note}</div>`;
+    wrap.appendChild(div);
+  });
+}
+function renderRecommendation(ts,overall){
+  const verdict=decideVerdict(ts,overall);
+  const name=state.candidateName || "Unnamed candidate";
+  const strongest=TRAITS.reduce((a,b)=>ts[a.key]>=ts[b.key]?a:b);
+  const weakest=TRAITS.reduce((a,b)=>ts[a.key]<=ts[b.key]?a:b);
+  const roleLabels={relationship:"relationship/account-led",hunting:"cold-hunting/quota-driven",hybrid:"hybrid anchor + hunter"};
+  let roleNote="";
+  if(state.roleType==="relationship") roleNote="Relationship/account-led role: weight tenacity, commitment, attitude and humility heavily.";
+  else if(state.roleType==="hunting") roleNote="Cold-hunting/quota-driven role: weight resilience and tenacity heavily — a low score here is disqualifying.";
+  else roleNote="Hybrid role: the candidate must anchor accounts and hunt new ones. Either a weak resilience or weak commitment score is a risk.";
+  const next = verdict.key==="hire" ? "Proceed to offer. Run a live role-play to confirm selling capability before final sign-off."
+    : verdict.key==="conditional" ? "Run a focused second interview on the weakest trait using Level 5–6 scenarios, and obtain two manager references."
+    : "Do not proceed for a GE Powertech quota role. Consider operations, collections or support functions at an adjusted CTC.";
+  $("#recommendationBody").innerHTML=`
+    <div class="verdict"><span class="verdict-pill ${verdict.key}">${verdict.label.toUpperCase()}</span>
+      <span class="muted">Overall weighted score: <strong>${overall.toFixed(2)} / 5</strong> · Candidate: <strong>${name}</strong> · Role: <strong>${roleLabels[state.roleType]}</strong>${state.roleDetail?` · <em>${state.roleDetail}</em>`:""}</span></div>
+    <p><strong>Strongest trait:</strong> ${strongest.name} (${ts[strongest.key].toFixed(1)}). <strong>Weakest trait:</strong> ${weakest.name} (${ts[weakest.key].toFixed(1)}).</p>
+    <p>${roleNote}</p>
+    <p><strong>Recommended next step:</strong> ${next}</p>
+    <p class="muted">This engine uses only the answers entered in this session. It is a decision-support aid, not an automated hiring decision — validate with a human interviewer, a live role-play and reference checks.</p>`;
+}
+function renderAudit(){
+  const t=$("#auditTable"); t.innerHTML="";
+  const thead=document.createElement("thead");
+  thead.innerHTML=`<tr><th>Level</th><th>Question</th><th>Trait</th><th>Score</th></tr>`;
+  t.appendChild(thead);
+  const tb=document.createElement("tbody");
+  QUESTIONS.forEach(q=>{
+    const tr=document.createElement("tr");
+    const trait=TRAITS.find(x=>x.key===q.trait);
+    tr.innerHTML=`<td>L${q.level}</td><td>${q.text}</td><td>${trait.name}</td><td>${state.answers[q.id]||"–"}</td>`;
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+}
+function scoreAndShow(){
+  const name=state.candidateName.trim();
+  if(!name){
+    alert("Please enter the candidate's name before starting the assessment.");
+    return;
+  }
+  const {matrix,traitScores,overall}=computeScores();
+  const answered=QUESTIONS.filter(q=>state.answers[q.id]).length;
+  $("#candidateChip").textContent=name;
+  $("#resultSummary").textContent=`${answered}/${QUESTIONS.length} answered · Role: ${state.roleType} · Weighting: ${state.weightProfile}. Heatmap below shows evidence strength by trait and drill level.`;
+  renderHeatmap(matrix); renderTraitBars(traitScores); renderRadar(traitScores);
+  renderKPIs(traitScores,overall); renderRisk(traitScores); renderRecommendation(traitScores,overall); renderAudit();
+  $("#setup").classList.add("hidden"); $("#quiz").classList.add("hidden"); $("#results").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ================= EVENTS ================= */
+function bindEvents(){
+  $("#startBtn").onclick=()=>{
+    state.candidateName=$("#candidateName").value.trim();
+    state.roleType=$("#roleType").value;
+    state.weightProfile=$("#weightProfile").value;
+    state.roleDetail=$("#roleDetail").value.trim();
+    if(!state.candidateName){
+      alert("Please enter the candidate's name to begin.");
+      return;
+    }
+    $("#setup").classList.add("hidden"); $("#quiz").classList.remove("hidden");
+    renderQuiz(); window.scrollTo({top:0,behavior:"smooth"});
+  };
+  $("#resetBtn").onclick=()=>{ state.answers={}; state.candidateName=""; $("#candidateName").value=""; $("#roleDetail").value=""; $("#setup").classList.remove("hidden"); $("#quiz").classList.add("hidden"); $("#results").classList.add("hidden"); renderQuiz(); };
+  $("#backToSetup").onclick=()=>{ $("#quiz").classList.add("hidden"); $("#setup").classList.remove("hidden"); window.scrollTo({top:0,behavior:"smooth"}); };
+  $("#scoreBtn").onclick=scoreAndShow;
+  $("#backToQuiz").onclick=()=>{ $("#results").classList.add("hidden"); $("#quiz").classList.remove("hidden"); renderQuiz(); window.scrollTo({top:0,behavior:"smooth"}); };
+  $("#printBtn").onclick=()=>window.print();
+  $("#resetBtn2").onclick=()=>{ state.answers={}; state.candidateName=""; $("#candidateName").value=""; $("#roleDetail").value=""; $("#results").classList.add("hidden"); $("#setup").classList.remove("hidden"); window.scrollTo({top:0,behavior:"smooth"}); };
+}
+document.addEventListener("DOMContentLoaded",()=>{ bindEvents(); renderQuiz(); });
+</script>
+</body>
+</html>
